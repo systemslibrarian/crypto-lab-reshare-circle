@@ -13,7 +13,7 @@ export function introPanel(): HTMLElement {
       }),
       el('li', {
         text:
-          'Group: RFC 3526 group 14 — p is a 2048-bit safe prime, q = (p − 1)/2, g = 4 generates the order-q subgroup. Consumed verbatim from the vss-gate lab; the Shamir field arithmetic is consumed verbatim from shamir-gate.',
+          'Group: RFC 3526 group 14 supplies the 2048-bit safe prime p and specifies generator 2. This lab uses g = 4 (2 squared modulo p) for its order-q subgroup, where q = (p − 1)/2. Consumed verbatim from the vss-gate lab; the Shamir field arithmetic is consumed verbatim from shamir-gate.',
       }),
       el('li', {
         text:
