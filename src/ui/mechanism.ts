@@ -35,7 +35,7 @@ const DEFAULT: Mini = {
 
 const CAPTIONS = [
   'Epoch 1. Three custodians hold one point each on the line f. Any two points determine the line; its height at x = 0 is the secret. No one holds x = 0.',
-  'The refresh: each custodian deals a random polynomial that is FORCED through zero at x = 0 — it has no constant term. Their sum Δ (gold in the plot) is pinned to the origin, and everyone can verify that without seeing any polynomial, because each dealer’s first Feldman commitment must be g⁰ = 1.',
+  'The refresh: each custodian deals a random polynomial that is FORCED through zero at x = 0 — proactive renewal requires it to have no constant term. The public D₀ = g⁰ = 1 check exposes that condition; Feldman equations separately verify each sub-share against the committed polynomial.',
   'Each custodian adds what it received: every share point jumps by +Δ(x). The point at x = 0 would jump by Δ(0) = 0 — it cannot move. New shares, same secret, and nobody computed anything at x = 0 to make that happen.',
   'The proof by interpolation: two epoch-2 shares still meet at the secret. Two epoch-1 shares still did. But take one share from each epoch and the line through them (red) lands somewhere meaningless — two points from two different polynomials. That is the whole security story of panel 3.',
 ];
@@ -57,6 +57,7 @@ export function mechanismPanel(): HTMLElement {
     mod(fAt(x) + dAt(0, x) + dAt(1, x) + dAt(2, x), SMALL_Q);
 
   let stepGroups: SVGGElement[] = [];
+  let describePlot = (_currentStep: number): void => {};
 
   function sv<K extends keyof SVGElementTagNameMap>(
     tag: K,
@@ -193,16 +194,23 @@ export function mechanismPanel(): HTMLElement {
       svText(X(0) + 6, 44, `mixed epochs: A₁ + B₂ → ${mixed}, not ${f0}`, { fill: 'var(--alarm-text)' }),
     ]);
 
+    const descriptions = [
+      `Step 1 of 4 plot: epoch-1 share points at heights ${fV[1]}, ${fV[2]} and ${fV[3]}; their line reaches the secret ${f0} at x equals zero. The table currently contains only the epoch-1 share row.`,
+      `Step 2 of 4 plot: the epoch-1 points remain at ${fV[1]}, ${fV[2]} and ${fV[3]}. The gold aggregate update has values ${dV[1]}, ${dV[2]} and ${dV[3]} and is pinned to zero at x equals zero. The table currently contains the epoch-1 row and the three dealer-update rows.`,
+      `Step 3 of 4 plot: the epoch-1 points at ${fV[1]}, ${fV[2]} and ${fV[3]} jump by the gold update, landing on epoch-2 points ${f2V[1]}, ${f2V[2]} and ${f2V[3]}. The value at x equals zero stays ${f0}. The table currently contains the epoch-1 row, the three updates, and the epoch-2 row.`,
+      `Step 4 of 4 plot: epoch-1 points at ${fV[1]}, ${fV[2]} and ${fV[3]} and epoch-2 points at ${f2V[1]}, ${f2V[2]} and ${f2V[3]} share the secret ${f0}. A red line through one share from each epoch lands at ${mixed} instead of ${f0}. The table contains all plotted share and update values, and the interpolation checks appear below it.`,
+    ];
+
     const svg = sv('svg', {
       viewBox: '0 0 560 320',
       role: 'img',
-      'aria-label':
-        `Plot of the miniature reshare: epoch-1 share points at heights ${fV[1]}, ${fV[2]} and ${fV[3]} each jump by the gold update polynomial — which is pinned to zero at x equals zero — landing on epoch-2 points ${f2V[1]}, ${f2V[2]} and ${f2V[3]}. The value at x equals zero stays ${f0}. A red line through one share from each epoch lands at ${mixed} instead of ${f0}. The same numbers appear in the table below.`,
+      'aria-label': descriptions[step],
     }, [base, g1, g2, g3]);
     svg.style.width = '100%';
     svg.style.height = 'auto';
 
     stepGroups = [g1, g2, g3];
+    describePlot = (currentStep: number) => svg.setAttribute('aria-label', descriptions[currentStep]);
     plotWrap.replaceChildren(svg);
   }
 
@@ -212,6 +220,7 @@ export function mechanismPanel(): HTMLElement {
     for (const g of stepGroups) {
       g.style.opacity = step >= Number(g.dataset.step) ? '1' : '0';
     }
+    describePlot(step);
 
     const rows: HTMLElement[] = [];
     rows.push(

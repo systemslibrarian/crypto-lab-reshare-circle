@@ -1,8 +1,9 @@
 /**
  * Exhibit 5 — the dealer who lies. A reshare only preserves the secret if the
- * update polynomials really have zero constant terms; Feldman commitments make
- * that publicly checkable. The learner makes party C cheat, watches the
- * commitment check fail, and (separately) watches what the world would look
+ * update polynomials really have zero constant terms. The independent D₀ = 1
+ * check makes that publicly checkable, while Feldman equations check the
+ * sub-shares against the committed polynomial. The learner makes party C
+ * cheat, watches the commitment check fail, and (separately) watches what the world would look
  * like if nobody checked — the forged-but-accepted path, rendered as ALARM.
  */
 import {
@@ -158,11 +159,11 @@ export function cheatPanel(session: Session): HTMLElement {
   });
 
   return el('section', { class: 'panel', 'aria-labelledby': 'cheat-h' }, [
-    el('h2', { id: 'cheat-h', text: '5 · The dealer who lies — Feldman catches a nonzero constant' }),
+    el('h2', { id: 'cheat-h', text: '5 · The dealer who lies — the zero-constant check catches it' }),
     el('p', { class: 'panel-lede' }, [
       'Resharing means accepting polynomial updates from other people. A malicious party could deal δ(0) = 7 instead of 0 and ',
       el('em', { text: 'silently change the secret' }),
-      ' — every sub-share would look perfectly ordinary. The defense: each dealer must publish Feldman commitments to their polynomial, and commitment number zero must be g⁰ = 1. This runs on the committee from panel 1 (as a scratch round — its real history is untouched).',
+      ' — every sub-share would look perfectly ordinary. The defense has two distinct checks: proactive renewal requires a zero constant, so commitment number zero must be g⁰ = 1; Feldman equations separately verify that every sub-share matches the committed polynomial. This runs on the committee from panel 1 (as a scratch round — its real history is untouched).',
     ]),
     el('div', { class: 'controls' }, [
       el('span', { class: 'mode-opt' }, [

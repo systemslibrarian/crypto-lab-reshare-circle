@@ -280,6 +280,27 @@ test('a second epoch turn compares against the first, with no epoch-1 residue', 
   expect(recNext).toBe(recPrev);
 });
 
+for (const width of [1280, 380]) {
+  test(`the epoch control restores keyboard focus after its async round at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const advance = page.locator('#advance-epoch');
+    await expect(advance).toHaveAttribute('aria-controls', 'reshare-compare');
+    await advance.focus();
+    await expect(advance).toBeFocused();
+
+    await advance.press('Enter');
+    await expect(advance).toBeDisabled();
+    await expect(advance).toBeEnabled({ timeout: 180000 });
+    await expect(page.locator('#reshare-compare')).not.toBeEmpty();
+    await expect(advance).toBeFocused();
+
+    // The next sequential stop is the newly rendered round detail, so the
+    // restored control gives keyboard users a predictable path into results.
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#reshare-compare details summary')).toBeFocused();
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Exhibit 2 — the whole trick (GF(1019))
 // ---------------------------------------------------------------------------
@@ -290,10 +311,46 @@ test('the small-field table is arithmetically self-consistent at every step', as
   await expect(page.locator('.mech-caption')).toContainText('Step 1 of 4');
   expect(await mechRows(page)).toHaveLength(1); // nothing from later steps leaks in
 
-  for (let i = 0; i < 3; i += 1) await page.locator('#mech-next').click();
+  let label = (await page.locator('.mech-plot svg').getAttribute('aria-label')) ?? '';
+  expect(label).toContain('Step 1 of 4 plot');
+  expect(label).toContain('only the epoch-1 share row');
+  expect(label).not.toContain('aggregate update');
+  expect(label).not.toContain('epoch-2 points');
+  expect(label).not.toContain('red line');
+
+  await page.locator('#mech-next').click();
+  await expect(page.locator('.mech-caption')).toContainText('Step 2 of 4');
+  expect(await mechRows(page)).toHaveLength(4);
+  label = (await page.locator('.mech-plot svg').getAttribute('aria-label')) ?? '';
+  expect(label).toContain('Step 2 of 4 plot');
+  expect(label).toContain('gold aggregate update');
+  expect(label).toContain('three dealer-update rows');
+  expect(label).not.toContain('epoch-2 points');
+  expect(label).not.toContain('red line');
+  await expect(page.locator('.mech-caption')).toContainText(
+    'proactive renewal requires it to have no constant term',
+  );
+  await expect(page.locator('.mech-caption')).toContainText(
+    'Feldman equations separately verify each sub-share',
+  );
+
+  await page.locator('#mech-next').click();
+  await expect(page.locator('.mech-caption')).toContainText('Step 3 of 4');
+  expect(await mechRows(page)).toHaveLength(5);
+  label = (await page.locator('.mech-plot svg').getAttribute('aria-label')) ?? '';
+  expect(label).toContain('Step 3 of 4 plot');
+  expect(label).toContain('landing on epoch-2 points');
+  expect(label).toContain('the epoch-2 row');
+  expect(label).not.toContain('red line');
+
+  await page.locator('#mech-next').click();
   await expect(page.locator('.mech-caption')).toContainText('Step 4 of 4');
   await expect(page.locator('#mech-next')).toBeDisabled();
   await expect(page.locator('#mech-prev')).toBeEnabled();
+  label = (await page.locator('.mech-plot svg').getAttribute('aria-label')) ?? '';
+  expect(label).toContain('Step 4 of 4 plot');
+  expect(label).toContain('A red line through one share from each epoch');
+  expect(label).toContain('interpolation checks appear below it');
 
   const rows = await mechRows(page);
   expect(rows).toHaveLength(5); // f, three deltas, the sum
@@ -342,10 +399,9 @@ test('the small-field table is arithmetically self-consistent at every step', as
 
   // The plot's accessible description carries the same numbers as the table
   // (the README's promise that plot and table agree).
-  const label = (await page.locator('.mech-plot svg').getAttribute('aria-label')) ?? '';
-  expect(label).toContain(`heights ${fAt[0]}, ${fAt[1]} and ${fAt[2]}`);
-  expect(label).toContain(`epoch-2 points ${newAt(1n)}, ${newAt(2n)} and ${newAt(3n)}`);
-  expect(label).toContain(`x equals zero stays ${secret}`);
+  expect(label).toContain(`epoch-1 points at ${fAt[0]}, ${fAt[1]} and ${fAt[2]}`);
+  expect(label).toContain(`epoch-2 points at ${newAt(1n)}, ${newAt(2n)} and ${newAt(3n)}`);
+  expect(label).toContain(`share the secret ${secret}`);
   expect(label).toContain(`lands at ${stated[2]} instead of ${secret}`);
 });
 

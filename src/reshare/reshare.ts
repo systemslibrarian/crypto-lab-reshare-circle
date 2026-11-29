@@ -163,7 +163,8 @@ export function publicKey(state: EpochState): bigint {
  * sub-shares delta(1..n).
  *
  * `cheatConstant` (teaching path only) plants a nonzero constant term — the
- * silent-secret-change attack that Feldman commitments exist to catch.
+ * silent-secret-change attack that the proactive protocol's independent
+ * D_0 === 1 invariant exists to catch.
  * `coefficients` overrides randomness entirely for tests/KATs.
  */
 export async function dealZeroUpdate(

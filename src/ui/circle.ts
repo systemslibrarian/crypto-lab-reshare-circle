@@ -29,6 +29,7 @@ export function circlePanel(session: Session): HTMLElement {
     id: 'advance-epoch',
     type: 'button',
     text: 'Advance epoch (reshare)',
+    'aria-controls': 'reshare-compare',
   });
 
   function renderState(): void {
@@ -57,6 +58,7 @@ export function circlePanel(session: Session): HTMLElement {
 
   btn.addEventListener('click', () => {
     void (async () => {
+      const restoreFocusAfterRun = document.activeElement === btn;
       btn.disabled = true;
       const prev = latest(session);
       try {
@@ -196,6 +198,11 @@ export function circlePanel(session: Session): HTMLElement {
         status.textContent = `Epoch ${next.epoch} is live. ${changedCount}/${next.n} share values changed; the sharing was refreshed and the secret and Y did not move. Advance again, or take old shares down to panel 4 and try to mix epochs.`;
       } finally {
         btn.disabled = false;
+        // Disabling a focused button moves focus to <body> in browsers. Put it
+        // back only when the learner left it there; never steal focus after
+        // they deliberately moved to another control while the round ran.
+        const active = document.activeElement;
+        if (restoreFocusAfterRun && (!active || active === document.body)) btn.focus();
       }
     })();
   });
@@ -214,7 +221,7 @@ export function circlePanel(session: Session): HTMLElement {
         text:
           'each party independently deals a random polynomial with zero constant term, sends everyone a point on it, and every party adds what it received to its own share',
       }),
-      '. No coordinator, no reassembly of the secret — and Feldman commitments let everyone verify every step.',
+      '. No coordinator, no reassembly of the secret. The proactive protocol’s D₀ = 1 check enforces the zero-constant rule; Feldman equations separately verify that each sub-share matches the committed polynomial.',
     ]),
     stateView,
     el('div', { class: 'seal-row' }, [btn]),

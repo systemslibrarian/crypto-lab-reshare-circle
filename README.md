@@ -48,7 +48,7 @@ Advance epochs and watch the compare table; run the mobile adversary both ways; 
 
 - **No resharing at all** — the mobile adversary's slow collection stays valid forever; three thefts years apart equal one clean quorum (exhibit 3).
 - **Old shares not erased** — the epoch turn is cosmetic: the attacker's epoch-1 loot still lies on the epoch-1 polynomial, and enough of it reconstructs.
-- **A dealer smuggles a nonzero constant term** — the secret silently shifts and the committee loses its own key (sabotage, not theft). Feldman's D₀ = 1 check exists precisely for this (exhibit 5).
+- **A dealer smuggles a nonzero constant term** — the secret silently shifts and the committee loses its own key (sabotage, not theft). The proactive-renewal protocol requires every update polynomial to have zero constant term, so the committee separately checks D₀ = 1; the Feldman equations then check that each sub-share matches the polynomial the dealer committed to (exhibit 5).
 - **A tampered sub-share** — caught receiver-by-receiver by the Feldman check; the demo's tests pin this down per-index.
 - **≥ t compromises within a single epoch** — outside the model; no refresh schedule saves you.
 - **Trusting the interpolation output** — Lagrange always answers, confidently, even on garbage input. The only honest signal is the separate public-key check (exhibits 3 and 4).

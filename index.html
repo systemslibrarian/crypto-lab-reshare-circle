@@ -15,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Interactive proactive secret sharing (HJKY 1995) demo: Feldman-verified zero-constant updates re-randomize Shamir shares across epochs while preserving the secret and public key."
+      content="Interactive proactive secret sharing (HJKY 1995) demo: zero-constant refresh checks and separate Feldman sub-share verification preserve the secret while re-randomizing Shamir shares."
     />
     <link rel="icon" type="image/svg+xml"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>" />
@@ -143,7 +143,7 @@
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">Reshare Circle</h1>
           <p class="cl-hero-sub">Proactive secret sharing · epoch resharing</p>
-          <p class="cl-hero-desc">Runs the real HJKY’95 refresh — every party deals a Feldman-verified zero-constant polynomial — so you can inspect the refreshed sharing while the secret and its public key stay byte-identical, then mix epochs and verify the result against the public key.</p>
+          <p class="cl-hero-desc">Runs the real HJKY’95 refresh — every party deals a zero-constant polynomial; D₀ = 1 enforces that renewal rule, while Feldman equations separately verify the sub-shares — so you can inspect the refreshed sharing while the secret and its public key stay byte-identical, then mix epochs and verify the result against the public key.</p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
