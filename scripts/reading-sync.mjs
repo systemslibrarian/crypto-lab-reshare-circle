@@ -17,12 +17,12 @@ const markdown = records.map((r) => {
 }).join('\n');
 const items = records.map((r) => {
   const link = reference(r);
-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
 }).join('\n');
 const html = `<section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
     <p>Original construction papers and component specifications for this lab.</p>
-    <ul role="list">
+    <ul>
 ${items}
     </ul>
   </section>`;
