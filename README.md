@@ -93,3 +93,15 @@ The demo runs real 2048-bit modular exponentiation in BigInt: a fully verified e
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Proactive secret-sharing construction.** Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, 1995, pp. 339-352. [doi:10.1007/3-540-44750-4_27](https://doi.org/10.1007/3-540-44750-4_27). The original HJKY share-refresh protocol paper.
+- **Threshold sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original Shamir secret-sharing paper.
+- **Verifiable sharing construction.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The Pedersen VSS proceedings paper, published in 1992 after CRYPTO ’91.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

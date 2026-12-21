@@ -1,0 +1,80 @@
+{
+  "checkedUtc": "2026-12-21T13:48:14.111238+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-44750-4_27",
+      "crossrefDoi": "10.1007/3-540-44750-4_27",
+      "title": "Proactive Secret Sharing Or: How to Cope With Perpetual Leakage",
+      "authors": [
+        "Amir Herzberg",
+        "Stanisław Jarecki",
+        "Hugo Krawczyk",
+        "Moti Yung"
+      ],
+      "year": 1995,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            1995
+          ]
+        ]
+      },
+      "venue": "Advances in Cryptology — CRYPTO ’95",
+      "publisher": "Springer Berlin Heidelberg",
+      "crossrefPages": "339-352",
+      "officialSource": "https://doi.org/10.1007/3-540-44750-4_27",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-44750-4_27",
+      "catalogId": "CL14518",
+      "catalogRowAtCheck": 38585,
+      "editionNote": "Cites CRYPTO 1995; the publisher also lists later online archive dates.",
+      "citation": "Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, 1995, pp. 339-352."
+    },
+    {
+      "catalogId": "CL3920",
+      "catalogRowAtCheck": 4178,
+      "doi": "10.1145/359168.359176",
+      "title": "How to share a secret",
+      "authors": [
+        "Adi Shamir"
+      ],
+      "year": 1979,
+      "publisher": "Association for Computing Machinery (ACM)",
+      "venue": "Communications of the ACM",
+      "volume": "22",
+      "issue": "11",
+      "crossrefPages": "612-613",
+      "officialSource": "https://dl.acm.org/doi/10.1145/359168.359176",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/359168.359176",
+      "repositorySource": "https://dspace.mit.edu/entities/publication/91c51bfc-5678-409c-80c5-44ce8fcdbadf",
+      "editionNote": "The DOI identifies the November 1979 CACM article, pages 612–613. The MIT repository provides a separate May 1979 technical memo, MIT-LCS-TM-134, used only to corroborate title and author; no publisher-PDF equivalence inferred.",
+      "publisherLandingStatus": "Unavailable through the browsing tool; publisher-deposited Crossref metadata verified."
+    },
+    {
+      "doi": "10.1007/3-540-46766-1_9",
+      "crossrefDoi": "10.1007/3-540-46766-1_9",
+      "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
+      "authors": [
+        "Torben Pryds Pedersen"
+      ],
+      "year": 1992,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            null
+          ]
+        ]
+      },
+      "venue": "Advances in Cryptology — CRYPTO ’91",
+      "publisher": "Springer Berlin Heidelberg",
+      "crossrefPages": "129-140",
+      "officialSource": "https://doi.org/10.1007/3-540-46766-1_9",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-46766-1_9",
+      "catalogId": "CL10115",
+      "catalogRowAtCheck": 10380,
+      "officialMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-46766-1_9",
+      "editionNote": "CRYPTO ’91 conference proceedings published in 1992, as the publisher’s recommended citation and copyright state. Crossref has a null issued year; the later online archive date is not the cited proceedings year.",
+      "citation": "Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140."
+    }
+  ]
+}

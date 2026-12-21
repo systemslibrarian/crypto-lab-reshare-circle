@@ -9,9 +9,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:workflow-controls": "node --test tests/workflow-controls.node.mjs",
-    "build": "npm run test:workflow-controls && tsc --noEmit && vite build",
+    "build": "npm run reading:check && npm run test:workflow-controls && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
