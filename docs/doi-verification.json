@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:48:14.111238+00:00",
+  "checkedUtc": "2026-12-22T01:18:55.935522+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -75,6 +75,63 @@
       "officialMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-46766-1_9",
       "editionNote": "CRYPTO ’91 conference proceedings published in 1992, as the publisher’s recommended citation and copyright state. Crossref has a null issued year; the later online archive date is not the cited proceedings year.",
       "citation": "Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140."
+    },
+    {
+      "doi": "10.1109/SFCS.1987.4",
+      "crossrefDoi": "10.1109/sfcs.1987.4",
+      "title": "A practical scheme for non-interactive verifiable secret sharing",
+      "authors": [
+        "Paul Feldman"
+      ],
+      "editors": [],
+      "year": 1987,
+      "publisher": "IEEE",
+      "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987.",
+      "officialSource": "https://doi.org/10.1109/SFCS.1987.4",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/SFCS.1987.4",
+      "catalogId": "CL18417",
+      "checkedUtc": "2026-12-22T01:18:55.935185+00:00",
+      "catalogRowAtCheck": 43401,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:18:55.935505+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/3-540-44750-4_27",
+        "catalogId": "CL14518",
+        "catalogRowAtCheck": 38585,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original proactive-refresh construction demonstrated by this lab."
+      },
+      {
+        "doi": "10.1145/359168.359176",
+        "catalogId": "CL3920",
+        "catalogRowAtCheck": 4178,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original polynomial-sharing foundation reused by refresh."
+      },
+      {
+        "doi": "10.1007/3-540-46766-1_9",
+        "catalogId": "CL10115",
+        "catalogRowAtCheck": 10380,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original blinded-commitment construction for comparing verifiable sharing choices."
+      },
+      {
+        "doi": "10.1109/SFCS.1987.4",
+        "catalogId": "CL18417",
+        "catalogRowAtCheck": 43401,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original commitment and verification layer used by each refresh dealing."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four additional reading selection from current Master Catalog works, preferring defining constructions and normative implementation standards. Bibliography-only changes; no new scientific review or rollout acceptance credit."
 }

@@ -22,5 +22,13 @@
     "checkedUtc": "2026-12-21",
     "label": "Verifiable sharing construction",
     "note": "The Pedersen VSS proceedings paper, published in 1992 after CRYPTO ’91."
+  },
+  {
+    "label": "The share-verification layer",
+    "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987.",
+    "doi": "10.1109/SFCS.1987.4",
+    "catalogId": "CL18417",
+    "checkedUtc": "2026-12-22",
+    "note": "Feldman’s original non-interactive verifiable-sharing construction grounds the coefficient commitments and share checks used for each refresh dealing. It supplies the verification layer; the proactive refresh protocol is the separate Herzberg–Jarecki–Krawczyk–Yung reference above."
   }
 ]
