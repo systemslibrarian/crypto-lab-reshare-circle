@@ -30,5 +30,35 @@
     "catalogId": "CL18417",
     "checkedUtc": "2026-12-22",
     "note": "Feldman’s original non-interactive verifiable-sharing construction grounds the coefficient commitments and share checks used for each refresh dealing. It supplies the verification layer; the proactive refresh protocol is the separate Herzberg–Jarecki–Krawczyk–Yung reference above."
+  },
+  {
+    "label": "Origin of the mobile adversary",
+    "citation": "Rafail Ostrovsky, Moti Yung. How to withstand mobile virus attacks (extended abstract). Proceedings of the Tenth Annual ACM Symposium on Principles of Distributed Computing (PODC ’91), 1991, pp. 51–59.",
+    "doi": "10.1145/112600.112605",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces the adversary whose faults are not fixed but move through the network like a virus, the mobile adversary that Exhibit 3 lets you plan across custodians and epochs."
+  },
+  {
+    "label": "Attack on a proactive refresh scheme",
+    "citation": "Stanisław Jarecki, Nitesh Saxena, Jeong Hyun Yi. An attack on the proactive RSA signature scheme in the URSA ad hoc network access control protocol. Proceedings of the 2nd ACM Workshop on Security of Ad Hoc and Sensor Networks (SASN ’04), 2004, pp. 1–9.",
+    "doi": "10.1145/1029102.1029105",
+    "catalogId": "CL37055",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows group members who never exceed the allowed corruption threshold still recovering the whole shared RSA key over the scheme’s lifetime, by steering its threshold signing protocol so that the small pieces of key information it leaks add up: the slow collection of Exhibit 3, succeeding against a flawed proactive scheme."
+  },
+  {
+    "label": "Verifiable redistribution to a new committee",
+    "citation": "Theodore M. Wong, Chenxi Wang, Jeannette M. Wing. Verifiable secret redistribution for archive systems. First International IEEE Security in Storage Workshop (SISW 2002), 2003, pp. 94–105.",
+    "doi": "10.1109/SISW.2002.1183515",
+    "checkedUtc": "2026-12-23",
+    "note": "Moves a sharing from an (m, n) to an (m′, n′) threshold scheme without reconstructing the secret and lets the new shareholders verify their shares, closing the gap through which faulty old shareholders could hand out invalid shares: the committee rotation of Exhibit 6."
+  },
+  {
+    "label": "Refresh over an asynchronous network",
+    "citation": "Christian Cachin, Klaus Kursawe, Anna Lysyanskaya, Reto Strobl. Asynchronous verifiable secret sharing and proactive cryptosystems. Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS ’02), 2002, pp. 88–97.",
+    "doi": "10.1145/586110.586124",
+    "catalogId": "EP2002-0134",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives the first practical verifiable secret sharing for asynchronous networks and a protocol for refreshing the shares of a discrete-log key there, the network setting that this lab’s single-tab simulation leaves out."
   }
 ]

@@ -93,6 +93,81 @@
       "checkedUtc": "2026-12-22T01:18:55.935185+00:00",
       "catalogRowAtCheck": 43401,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1145/112600.112605",
+      "title": "How to withstand mobile virus attacks (extended abstract)",
+      "authors": [
+        "Rafail Ostrovsky",
+        "Moti Yung"
+      ],
+      "year": 1991,
+      "venue": "Proceedings of the Tenth Annual ACM Symposium on Principles of Distributed Computing (PODC ’91)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "51-59",
+      "citation": "Rafail Ostrovsky, Moti Yung. How to withstand mobile virus attacks (extended abstract). Proceedings of the Tenth Annual ACM Symposium on Principles of Distributed Computing (PODC ’91), 1991, pp. 51–59.",
+      "officialSource": "https://doi.org/10.1145/112600.112605",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/112600.112605",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Not in the Master Catalog on 2026-12-23; title, year and first author checked against OpenAlex."
+    },
+    {
+      "doi": "10.1145/1029102.1029105",
+      "title": "An attack on the proactive RSA signature scheme in the URSA ad hoc network access control protocol",
+      "authors": [
+        "Stanisław Jarecki",
+        "Nitesh Saxena",
+        "Jeong Hyun Yi"
+      ],
+      "year": 2004,
+      "venue": "Proceedings of the 2nd ACM Workshop on Security of Ad Hoc and Sensor Networks (SASN ’04)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "1-9",
+      "catalogId": "CL37055",
+      "citation": "Stanisław Jarecki, Nitesh Saxena, Jeong Hyun Yi. An attack on the proactive RSA signature scheme in the URSA ad hoc network access control protocol. Proceedings of the 2nd ACM Workshop on Security of Ad Hoc and Sensor Networks (SASN ’04), 2004, pp. 1–9.",
+      "officialSource": "https://doi.org/10.1145/1029102.1029105",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1029102.1029105",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row and OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1109/SISW.2002.1183515",
+      "title": "Verifiable secret redistribution for archive systems",
+      "authors": [
+        "Theodore M. Wong",
+        "Chenxi Wang",
+        "Jeannette M. Wing"
+      ],
+      "year": 2003,
+      "venue": "First International IEEE Security in Storage Workshop (SISW 2002)",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "pages": "94-105",
+      "citation": "Theodore M. Wong, Chenxi Wang, Jeannette M. Wing. Verifiable secret redistribution for archive systems. First International IEEE Security in Storage Workshop (SISW 2002), 2003, pp. 94–105.",
+      "officialSource": "https://doi.org/10.1109/SISW.2002.1183515",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sisw.2002.1183515",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Not in the Master Catalog on 2026-12-23; title, year and first author checked against OpenAlex.",
+      "editionNote": "Workshop held in December 2002; OpenAlex gives 2003 as the publication year of the proceedings."
+    },
+    {
+      "doi": "10.1145/586110.586124",
+      "title": "Asynchronous verifiable secret sharing and proactive cryptosystems",
+      "authors": [
+        "Christian Cachin",
+        "Klaus Kursawe",
+        "Anna Lysyanskaya",
+        "Reto Strobl"
+      ],
+      "year": 2002,
+      "venue": "Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS ’02)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "88-97",
+      "catalogId": "EP2002-0134",
+      "citation": "Christian Cachin, Klaus Kursawe, Anna Lysyanskaya, Reto Strobl. Asynchronous verifiable secret sharing and proactive cryptosystems. Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS ’02), 2002, pp. 88–97.",
+      "officialSource": "https://doi.org/10.1145/586110.586124",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/586110.586124",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row and OpenAlex on 2026-12-23."
     }
   ],
   "catalogSelection": {

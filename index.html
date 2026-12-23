@@ -155,16 +155,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Original construction papers and component specifications for this lab.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Proactive secret-sharing construction.</strong> Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, 1995, pp. 339-352. <a href="https://doi.org/10.1007/3-540-44750-4_27" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44750-4_27</a>. The original HJKY share-refresh protocol paper.</li>
       <li><strong>Threshold sharing construction.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. The original Shamir secret-sharing paper.</li>
       <li><strong>Verifiable sharing construction.</strong> Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. <a href="https://doi.org/10.1007/3-540-46766-1_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46766-1_9</a>. The Pedersen VSS proceedings paper, published in 1992 after CRYPTO ’91.</li>
       <li><strong>The share-verification layer.</strong> Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987. <a href="https://doi.org/10.1109/SFCS.1987.4" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1987.4</a>. Feldman’s original non-interactive verifiable-sharing construction grounds the coefficient commitments and share checks used for each refresh dealing. It supplies the verification layer; the proactive refresh protocol is the separate Herzberg–Jarecki–Krawczyk–Yung reference above.</li>
+      <li><strong>Origin of the mobile adversary.</strong> Rafail Ostrovsky, Moti Yung. How to withstand mobile virus attacks (extended abstract). Proceedings of the Tenth Annual ACM Symposium on Principles of Distributed Computing (PODC ’91), 1991, pp. 51–59. <a href="https://doi.org/10.1145/112600.112605" target="_blank" rel="noopener noreferrer">doi:10.1145/112600.112605</a>. Introduces the adversary whose faults are not fixed but move through the network like a virus, the mobile adversary that Exhibit 3 lets you plan across custodians and epochs.</li>
+      <li><strong>Attack on a proactive refresh scheme.</strong> Stanisław Jarecki, Nitesh Saxena, Jeong Hyun Yi. An attack on the proactive RSA signature scheme in the URSA ad hoc network access control protocol. Proceedings of the 2nd ACM Workshop on Security of Ad Hoc and Sensor Networks (SASN ’04), 2004, pp. 1–9. <a href="https://doi.org/10.1145/1029102.1029105" target="_blank" rel="noopener noreferrer">doi:10.1145/1029102.1029105</a>. Shows group members who never exceed the allowed corruption threshold still recovering the whole shared RSA key over the scheme’s lifetime, by steering its threshold signing protocol so that the small pieces of key information it leaks add up: the slow collection of Exhibit 3, succeeding against a flawed proactive scheme.</li>
+      <li><strong>Verifiable redistribution to a new committee.</strong> Theodore M. Wong, Chenxi Wang, Jeannette M. Wing. Verifiable secret redistribution for archive systems. First International IEEE Security in Storage Workshop (SISW 2002), 2003, pp. 94–105. <a href="https://doi.org/10.1109/SISW.2002.1183515" target="_blank" rel="noopener noreferrer">doi:10.1109/SISW.2002.1183515</a>. Moves a sharing from an (m, n) to an (m′, n′) threshold scheme without reconstructing the secret and lets the new shareholders verify their shares, closing the gap through which faulty old shareholders could hand out invalid shares: the committee rotation of Exhibit 6.</li>
+      <li><strong>Refresh over an asynchronous network.</strong> Christian Cachin, Klaus Kursawe, Anna Lysyanskaya, Reto Strobl. Asynchronous verifiable secret sharing and proactive cryptosystems. Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS ’02), 2002, pp. 88–97. <a href="https://doi.org/10.1145/586110.586124" target="_blank" rel="noopener noreferrer">doi:10.1145/586110.586124</a>. Gives the first practical verifiable secret sharing for asynchronous networks and a protocol for refreshing the shares of a discrete-log key there, the network setting that this lab’s single-tab simulation leaves out.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">Shamir Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">VSS Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-gg20-wallet/">GG20 Wallet</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">Threshold Decrypt</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/">Shamir vs FROST</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>

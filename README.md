@@ -71,13 +71,6 @@ npm run build      # typecheck + production build
 npm run test:a11y  # browser behavior + axe-core WCAG 2.1 A/AA gate (Playwright)
 ```
 
-## Related Demos
-
-- [shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) — the Shamir math this lab consumes, and the below-threshold "confidently wrong" lesson.
-- [vss-gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) — Feldman and Pedersen commitments, consumed here as the verifier.
-- [gg20-wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/) / [threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — distributed key generation, the trusted-dealer assumption removed.
-- [frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) / [shamir-vs-frost](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) / [threshold-mldsa](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) — *using* a shared secret without reconstructing it.
-
 ## Build & Verify
 
 - **49 unit tests, all passing** (`npm test`): `src/reuse/reuse.test.ts` (11) pins the consumed modules with KATs — Shamir vectors from shamir-gate's own suite, RFC 3526 group-14 vectors (2048-bit safe prime, Fermat checks, subgroup order) from vss-gate's — and `src/reshare/reshare.test.ts` (38) covers every-subset round-trips, refresh invariants, exact wire shapes and threshold degree, zero-update rejection, the valid single-share collision case, a fully hand-computed reshare KAT over GF(1019), exact cheat consequences (+c and Y·g^c), fail-closed malformed/duplicate/non-canonical inputs, membership change, and the mobile adversary in every honesty-critical regime.
@@ -98,11 +91,30 @@ The demo runs real 2048-bit modular exponentiation in BigInt: a fully verified e
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Proactive secret-sharing construction.** Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, 1995, pp. 339-352. [doi:10.1007/3-540-44750-4_27](https://doi.org/10.1007/3-540-44750-4_27). The original HJKY share-refresh protocol paper.
 - **Threshold sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original Shamir secret-sharing paper.
 - **Verifiable sharing construction.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The Pedersen VSS proceedings paper, published in 1992 after CRYPTO ’91.
 - **The share-verification layer.** Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987. [doi:10.1109/SFCS.1987.4](https://doi.org/10.1109/SFCS.1987.4). Feldman’s original non-interactive verifiable-sharing construction grounds the coefficient commitments and share checks used for each refresh dealing. It supplies the verification layer; the proactive refresh protocol is the separate Herzberg–Jarecki–Krawczyk–Yung reference above.
+- **Origin of the mobile adversary.** Rafail Ostrovsky, Moti Yung. How to withstand mobile virus attacks (extended abstract). Proceedings of the Tenth Annual ACM Symposium on Principles of Distributed Computing (PODC ’91), 1991, pp. 51–59. [doi:10.1145/112600.112605](https://doi.org/10.1145/112600.112605). Introduces the adversary whose faults are not fixed but move through the network like a virus, the mobile adversary that Exhibit 3 lets you plan across custodians and epochs.
+- **Attack on a proactive refresh scheme.** Stanisław Jarecki, Nitesh Saxena, Jeong Hyun Yi. An attack on the proactive RSA signature scheme in the URSA ad hoc network access control protocol. Proceedings of the 2nd ACM Workshop on Security of Ad Hoc and Sensor Networks (SASN ’04), 2004, pp. 1–9. [doi:10.1145/1029102.1029105](https://doi.org/10.1145/1029102.1029105). Shows group members who never exceed the allowed corruption threshold still recovering the whole shared RSA key over the scheme’s lifetime, by steering its threshold signing protocol so that the small pieces of key information it leaks add up: the slow collection of Exhibit 3, succeeding against a flawed proactive scheme.
+- **Verifiable redistribution to a new committee.** Theodore M. Wong, Chenxi Wang, Jeannette M. Wing. Verifiable secret redistribution for archive systems. First International IEEE Security in Storage Workshop (SISW 2002), 2003, pp. 94–105. [doi:10.1109/SISW.2002.1183515](https://doi.org/10.1109/SISW.2002.1183515). Moves a sharing from an (m, n) to an (m′, n′) threshold scheme without reconstructing the secret and lets the new shareholders verify their shares, closing the gap through which faulty old shareholders could hand out invalid shares: the committee rotation of Exhibit 6.
+- **Refresh over an asynchronous network.** Christian Cachin, Klaus Kursawe, Anna Lysyanskaya, Reto Strobl. Asynchronous verifiable secret sharing and proactive cryptosystems. Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS ’02), 2002, pp. 88–97. [doi:10.1145/586110.586124](https://doi.org/10.1145/586110.586124). Gives the first practical verifiable secret sharing for asynchronous networks and a protocol for refreshing the shares of a discrete-log key there, the network setting that this lab’s single-tab simulation leaves out.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
+- [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/)
+- [GG20 Wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/)
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+- [Shamir vs FROST](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/)
+
+<!-- END GENERATED RELATED DEMOS -->

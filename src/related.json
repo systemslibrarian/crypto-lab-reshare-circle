@@ -1,0 +1,26 @@
+[
+  {
+    "id": "shamir-gate",
+    "title": "Shamir Gate"
+  },
+  {
+    "id": "vss-gate",
+    "title": "VSS Gate"
+  },
+  {
+    "id": "gg20-wallet",
+    "title": "GG20 Wallet"
+  },
+  {
+    "id": "threshold-decrypt",
+    "title": "Threshold Decrypt"
+  },
+  {
+    "id": "frost-threshold",
+    "title": "FROST Threshold"
+  },
+  {
+    "id": "shamir-vs-frost",
+    "title": "Shamir vs FROST"
+  }
+]
