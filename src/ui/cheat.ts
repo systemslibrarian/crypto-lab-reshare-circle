@@ -158,7 +158,7 @@ export function cheatPanel(session: Session): HTMLElement {
     })();
   });
 
-  return el('section', { class: 'panel', 'aria-labelledby': 'cheat-h' }, [
+  return el('section', { id: 'exhibit-5', class: 'panel', 'aria-labelledby': 'cheat-h' }, [
     el('h2', { id: 'cheat-h', text: '5 · The dealer who lies — the zero-constant check catches it' }),
     el('p', { class: 'panel-lede' }, [
       'Resharing means accepting polynomial updates from other people. A malicious party could deal δ(0) = 7 instead of 0 and ',

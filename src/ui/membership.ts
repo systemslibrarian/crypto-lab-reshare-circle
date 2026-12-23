@@ -100,7 +100,7 @@ export function membershipPanel(session: Session): HTMLElement {
     })();
   });
 
-  return el('section', { class: 'panel', 'aria-labelledby': 'member-h' }, [
+  return el('section', { id: 'exhibit-6', class: 'panel', 'aria-labelledby': 'member-h' }, [
     el('h2', { id: 'member-h', text: '6 · Rotate the committee — 3-of-5 becomes 4-of-7' }),
     el('p', { class: 'panel-lede' }, [
       'Real custody does not keep the same five operators forever. Redistribution is resharing with new coordinates: a quorum of three old custodians each deal ',

@@ -210,17 +210,29 @@ export async function assertSingleBanner(page: Page): Promise<void> {
  * nothing like markup — and `dom.ts`'s `el()` is exactly such a helper, taking
  * an attribute bag that could carry `role` for any tag. Ask the DOM instead.
  *
- * `role="list"` is the one benign case, and it is deliberately still reported:
- * a redundant `role="list"` makes axe apply `aria-required-children`, which
- * fails whenever the list is empty — and lists on this page are empty at first
- * paint and after every re-render.
+ * `role="list"` is the one benign case, and inside `<main>` it is deliberately
+ * still reported: a redundant `role="list"` makes axe apply
+ * `aria-required-children`, which fails whenever the list is empty — and lists
+ * the panels build are empty at first paint and after every re-render.
+ *
+ * Outside `<main>` the shared page layout writes `role="list"` on three static
+ * lists in `index.html`: the exhibit strip, and the generated Further reading
+ * and Related demos blocks (`scripts/reading-sync.mjs`, the same file in every
+ * lab, which a lab may not edit). There it keeps the list's own role, so its
+ * `<li>` stay list items where `list-style: none` would drop them, and those
+ * lists are never empty. Only that case passes: any other explicit role on a
+ * list, and `role="list"` on an empty list or on any list in `<main>`, fails.
  */
 export async function assertListSemantics(page: Page): Promise<void> {
   const broken = await page.$$eval('ul[role], ol[role]', (els) =>
-    els.map(
-      (e) =>
-        `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
-    )
+    els
+      .filter(
+        (e) => !(e.getAttribute('role') === 'list' && e.children.length > 0 && !e.closest('main'))
+      )
+      .map(
+        (e) =>
+          `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
+      )
   );
   expect(broken, 'an explicit role on a list deletes its list semantics').toEqual([]);
 }
@@ -254,10 +266,11 @@ export async function assertListSemantics(page: Page): Promise<void> {
  *    pick. Panel 1 adds the second column, and the mixed-epoch default only
  *    exists after that.
  *
- * The page also boots ASYNCHRONOUSLY: `main.ts` mounts a single "Dealing the
- * initial 3-of-5 sharing…" status line and replaces it with all eight panels
- * once a real 2048-bit deal completes. That transient state is a real one, and
- * it is the reason `boot` waits on a panel rather than on `load`.
+ * The page also boots ASYNCHRONOUSLY: `<main>` arrives from `index.html` with a
+ * single "Dealing the initial 3-of-5 sharing…" status line, and `main.ts`
+ * replaces it with all eight panels once a real 2048-bit deal completes. That
+ * transient state is a real one, and it is the reason `boot` waits on a panel
+ * rather than on `load`.
  */
 export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // A click on a control that never becomes actionable otherwise burns the whole

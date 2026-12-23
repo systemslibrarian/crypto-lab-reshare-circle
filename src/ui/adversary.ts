@@ -216,7 +216,7 @@ export function adversaryPanel(): HTMLElement {
   offBtn.addEventListener('click', () => void run(false));
   onBtn.addEventListener('click', () => void run(true));
 
-  return el('section', { class: 'panel', 'aria-labelledby': 'adv-h' }, [
+  return el('section', { id: 'exhibit-3', class: 'panel', 'aria-labelledby': 'adv-h' }, [
     el('h2', { id: 'adv-h', text: '3 · The mobile adversary — why resharing exists' }),
     el('p', { class: 'panel-lede' }, [
       'A 3-of-5 threshold does not have to be beaten in one night. Plan the campaign yourself: the default steals A in epoch 1, B in epoch 3, C in epoch 5 — ',

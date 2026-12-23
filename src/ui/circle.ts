@@ -209,7 +209,7 @@ export function circlePanel(session: Session): HTMLElement {
 
   renderState();
 
-  return el('section', { class: 'panel', 'aria-labelledby': 'circle-h' }, [
+  return el('section', { id: 'exhibit-1', class: 'panel', 'aria-labelledby': 'circle-h' }, [
     el('h2', { id: 'circle-h', text: '1 · Turn the epoch — same secret, refreshed sharing' }),
     el('p', { class: 'panel-lede' }, [
       'Five custodians hold a 3-of-5 Shamir sharing of a 256-bit secret ',

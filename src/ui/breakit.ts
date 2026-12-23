@@ -217,7 +217,7 @@ export function breakitPanel(session: Session): HTMLElement {
   session.onChange.add(renderGrid);
   renderGrid();
 
-  return el('section', { class: 'panel', 'aria-labelledby': 'break-h' }, [
+  return el('section', { id: 'exhibit-4', class: 'panel', 'aria-labelledby': 'break-h' }, [
     el('h2', { id: 'break-h', text: '4 · Break it yourself — mix the epochs' }),
     el('p', { class: 'panel-lede' }, [
       'This grid is every share from every epoch this page has produced (panel 1 adds columns). Play the attacker: pick any ',

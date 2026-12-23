@@ -334,7 +334,7 @@ export function mechanismPanel(): HTMLElement {
   buildPlot();
   render();
 
-  return el('section', { class: 'panel', 'aria-labelledby': 'mech-h' }, [
+  return el('section', { id: 'exhibit-2', class: 'panel', 'aria-labelledby': 'mech-h' }, [
     el('h2', { id: 'mech-h', text: '2 · The whole trick — a polynomial pinned to zero' }),
     el('p', {
       class: 'panel-lede',
