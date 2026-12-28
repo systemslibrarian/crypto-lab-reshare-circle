@@ -1,0 +1,289 @@
+{
+ "about": "Committees with answers worked out by hand. The page and the kit both have to reproduce them.",
+ "committees": [
+  {
+   "why": "The page's own example without resharing: A, B and C in epochs 1, 3 and 5 are three shares of one polynomial.",
+   "committee": {
+    "name": "C1",
+    "threshold": 3,
+    "custodians": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "epochs": 5,
+    "reshared_after": [],
+    "thefts": [
+     {
+      "epoch": 1,
+      "custodian": "A"
+     },
+     {
+      "epoch": 3,
+      "custodian": "B"
+     },
+     {
+      "epoch": 5,
+      "custodian": "C"
+     }
+    ]
+   },
+   "reconstructed": true
+  },
+  {
+   "why": "The same thefts with resharing after every epoch: three shares of three different polynomials.",
+   "committee": {
+    "name": "C2",
+    "threshold": 3,
+    "custodians": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "epochs": 5,
+    "reshared_after": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "thefts": [
+     {
+      "epoch": 1,
+      "custodian": "A"
+     },
+     {
+      "epoch": 3,
+      "custodian": "B"
+     },
+     {
+      "epoch": 5,
+      "custodian": "C"
+     }
+    ]
+   },
+   "reconstructed": false
+  },
+  {
+   "why": "Three thefts inside one epoch. Resharing before and after does not help.",
+   "committee": {
+    "name": "C3",
+    "threshold": 3,
+    "custodians": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "epochs": 5,
+    "reshared_after": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "thefts": [
+     {
+      "epoch": 2,
+      "custodian": "A"
+     },
+     {
+      "epoch": 2,
+      "custodian": "C"
+     },
+     {
+      "epoch": 2,
+      "custodian": "E"
+     }
+    ]
+   },
+   "reconstructed": true
+  },
+  {
+   "why": "One resharing between the second and the third theft: two old shares and one new share.",
+   "committee": {
+    "name": "C4",
+    "threshold": 3,
+    "custodians": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "epochs": 5,
+    "reshared_after": [
+     3
+    ],
+    "thefts": [
+     {
+      "epoch": 1,
+      "custodian": "A"
+     },
+     {
+      "epoch": 3,
+      "custodian": "B"
+     },
+     {
+      "epoch": 4,
+      "custodian": "C"
+     }
+    ]
+   },
+   "reconstructed": false
+  },
+  {
+   "why": "The resharing comes only after the last theft, so all three shares fit together.",
+   "committee": {
+    "name": "C5",
+    "threshold": 3,
+    "custodians": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "epochs": 6,
+    "reshared_after": [
+     5
+    ],
+    "thefts": [
+     {
+      "epoch": 1,
+      "custodian": "B"
+     },
+     {
+      "epoch": 4,
+      "custodian": "A"
+     },
+     {
+      "epoch": 5,
+      "custodian": "D"
+     }
+    ]
+   },
+   "reconstructed": true
+  },
+  {
+   "why": "Three copies, but only two custodians. The copy of A from epoch 2 is the same share as from epoch 1.",
+   "committee": {
+    "name": "C6",
+    "threshold": 3,
+    "custodians": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "epochs": 4,
+    "reshared_after": [],
+    "thefts": [
+     {
+      "epoch": 1,
+      "custodian": "A"
+     },
+     {
+      "epoch": 2,
+      "custodian": "A"
+     },
+     {
+      "epoch": 4,
+      "custodian": "F"
+     }
+    ]
+   },
+   "reconstructed": false
+  },
+  {
+   "why": "A and B before the resharing, A and C after it. Each side has two custodians, and four are needed.",
+   "committee": {
+    "name": "C7",
+    "threshold": 4,
+    "custodians": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "epochs": 4,
+    "reshared_after": [
+     2
+    ],
+    "thefts": [
+     {
+      "epoch": 1,
+      "custodian": "A"
+     },
+     {
+      "epoch": 2,
+      "custodian": "B"
+     },
+     {
+      "epoch": 3,
+      "custodian": "A"
+     },
+     {
+      "epoch": 4,
+      "custodian": "C"
+     }
+    ]
+   },
+   "reconstructed": false
+  },
+  {
+   "why": "Of six copies, those from epochs 3 and 4 fit together and come from four custodians.",
+   "committee": {
+    "name": "C8",
+    "threshold": 4,
+    "custodians": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "epochs": 6,
+    "reshared_after": [
+     2,
+     4
+    ],
+    "thefts": [
+     {
+      "epoch": 1,
+      "custodian": "A"
+     },
+     {
+      "epoch": 3,
+      "custodian": "B"
+     },
+     {
+      "epoch": 3,
+      "custodian": "C"
+     },
+     {
+      "epoch": 4,
+      "custodian": "D"
+     },
+     {
+      "epoch": 4,
+      "custodian": "F"
+     },
+     {
+      "epoch": 5,
+      "custodian": "E"
+     }
+    ]
+   },
+   "reconstructed": true
+  }
+ ]
+}

@@ -346,8 +346,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // Every disclosure shut. `cheat.ts` builds one with `open: ''` — but only
   // inside a result block that does not exist yet.
-  await expect(page.locator('details')).toHaveCount(1);
-  await expect(page.locator('details[open]')).toHaveCount(0);
+  await expect(page.locator('main details')).toHaveCount(1);
+  await expect(page.locator('main details[open]')).toHaveCount(0);
 
   await settle(page);
   await expectNotBlank(page, `${theme} first paint`);

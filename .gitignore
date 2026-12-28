@@ -4,3 +4,4 @@ test-results/
 playwright-report/
 .vite/
 chat.md
+__pycache__/

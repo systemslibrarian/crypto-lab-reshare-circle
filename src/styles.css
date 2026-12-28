@@ -85,30 +85,31 @@ body {
   padding: 0 clamp(1rem, 3vw, 2rem);
 }
 
-/* Scope element defaults to #app so they never fight the shared top bar. */
-#app p { margin: 0.6rem 0; }
-#app h2 { margin: 0 0 0.35rem; font-size: 1.35rem; line-height: 1.25; }
-#app h3 { margin: 0.2rem 0 0.4rem; font-size: 1.02rem; }
-#app h4 {
+/* Scope element defaults to #app so they never fight the shared top bar.
+   The Challenge panel brings its own rules, so they leave it out. */
+#app p:not(:where(#challenge *)) { margin: 0.6rem 0; }
+#app h2:not(:where(#challenge *)) { margin: 0 0 0.35rem; font-size: 1.35rem; line-height: 1.25; }
+#app h3:not(:where(#challenge *)) { margin: 0.2rem 0 0.4rem; font-size: 1.02rem; }
+#app h4:not(:where(#challenge *)) {
   margin: 0.6rem 0 0.25rem;
   font-size: 0.8rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-dim);
 }
-#app a { color: var(--accent-text); text-decoration: underline; }
-#app a:hover { text-decoration-thickness: 2px; }
-#app code {
+#app a:not(:where(#challenge *)) { color: var(--accent-text); text-decoration: underline; }
+#app a:hover:not(:where(#challenge *)) { text-decoration-thickness: 2px; }
+#app code:not(:where(#challenge *)) {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 0.92em;
 }
-#app button { font: inherit; }
-#app :focus-visible {
+#app button:not(:where(#challenge *)) { font: inherit; }
+#app :focus-visible:not(:where(#challenge *)) {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
   border-radius: 3px;
 }
-#app mark {
+#app mark:not(:where(#challenge *)) {
   background-color: color-mix(in srgb, var(--mark-line) 26%, transparent);
   color: var(--text);
   font-weight: 700;
@@ -402,6 +403,47 @@ body {
   /* An odd last cell takes the whole row. */
   .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1.4rem 0 0; border: 1px solid var(--accent-text); background: var(--surface); }
+.cl-hero + .challenge-callout a { color: var(--accent-text); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent-text);
+  --student-accent-hover: #ffc6aa;
+  --student-accent-ink: #161110;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: #35261f;
+  --student-border: var(--control-border);
+  --student-border-strong: #a08a7e;
+  --student-text: var(--text);
+  --student-text-dim: #ddcdc3;
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok-text);
+  --student-ok-bg: #16301f;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--mark-line);
+  --student-warning-bg: #33280f;
+  --student-alarm: var(--alarm-text);
+  --student-alarm-bg: #3a1a12;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+#challenge { scroll-margin-top: 5rem; }
 
 /* ---- The end of the page: Further reading, Related demos, the verse ----
    All three sit in #app after <main>, so they share the exhibits' column. Rules

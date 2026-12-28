@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T00:08:05.870Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "defe604aba6347e3c64d956d4de59e07b0c89d62a959e3c96aec95188116f5a3",
+  "baselineArtifactSha256": "16e945ee11440ebc3ab09c026a9f863694832a1765fdf36673b67e5849883e21",
+  "restoredArtifactSha256": "16e945ee11440ebc3ab09c026a9f863694832a1765fdf36673b67e5849883e21",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "c20df7effa62ec37288583b7966e934dc85e57befb77c3538f33bfb817756c1d",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "0d37752e073f1920442daafe1f5df84fd5295f8998262a6f5f891864e778fee5",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a resharing leaves the shares as they are",
+      "file": "src/challenge/patient-attacker.ts",
+      "artifactSha256": "222d2183f7162d13dd3bcad1439f3f047292e7638906ce685690327b9622a0dc",
+      "failedTest": "reproduces every committee that was worked out by hand, with real shares"
+    },
+    {
+      "name": "only a copy from another resharing is tried",
+      "file": "src/challenge/patient-attacker.ts",
+      "artifactSha256": "69278afb92e4ea2dd2c0465947e601273b47101cb8e16b9a732e54cf0dfe39ba",
+      "failedTest": "reproduces every committee that was worked out by hand, with real shares"
+    },
+    {
+      "name": "every copy is the first share",
+      "file": "src/challenge/patient-attacker.ts",
+      "artifactSha256": "ddb25b7274654ce8cb5ba4f6a334c73f14187293c0dc41845ad5fba830b83b2a",
+      "failedTest": "reproduces every committee that was worked out by hand, with real shares"
+    }
+  ],
+  "allKilled": true
+}

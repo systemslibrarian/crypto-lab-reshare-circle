@@ -8,6 +8,7 @@ import { mechanismPanel } from './ui/mechanism';
 import { membershipPanel } from './ui/membership';
 import { createSession } from './ui/state';
 import { mountExhibitStrip } from './ui/strip';
+import { mountReshareCircleChallenge } from './student-challenge';
 
 const app = document.getElementById('app');
 if (!app) throw new Error('missing #app mount point');
@@ -17,6 +18,7 @@ if (!app) throw new Error('missing #app mount point');
 const main = app.querySelector<HTMLElement>('main.lab-main');
 if (!main) throw new Error('missing <main> mount point');
 const updateStrip = mountExhibitStrip();
+mountReshareCircleChallenge(document.getElementById('challenge')!);
 
 void (async () => {
   const session = await createSession();
@@ -31,8 +33,9 @@ void (async () => {
     scopePanel(),
   );
   // A strip link followed during the deal, or a shared link to an exhibit,
-  // names a section that exists only now: take the reader to it.
+  // names a section that exists only now: take the reader to it. The Challenge
+  // was there before, but the exhibits have just pushed it down the page.
   const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-  if (target && main.contains(target)) target.scrollIntoView();
+  if (target && (main.contains(target) || target.id === 'challenge')) target.scrollIntoView();
   updateStrip();
 })();

@@ -1,7 +1,14 @@
 import { defineConfig } from 'vitest/config';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 export default defineConfig({
   base: '/crypto-lab-reshare-circle/',
+  worker: { format: 'es' as const },
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: 'python', fileName: 'reshare-circle-python-kit.zip', prefix: 'reshare-circle-python-kit' }),
+  ],
   build: {
     target: 'es2022',
   },

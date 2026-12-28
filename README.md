@@ -30,6 +30,7 @@ The primitives are real and **consumed from sibling labs, not reimplemented**:
 4. **Break it yourself** — a checkbox grid of every share from every epoch this page has produced. Pick any three, hit reconstruct: real Lagrange, real public-key check, no guard rails. Mixed epochs are expected not to match Y; a same-epoch quorum recovers by design; duplicate custodians fail closed with the division-by-zero explanation.
 5. **The dealer who lies** — make party C deal δ(0) = 7 instead of 0. Its sub-shares all pass the Feldman check (they honestly match the committed polynomial!) and only the D₀ = 1 check catches the lie. The "if nobody checked" counterfactual is computed, not asserted: the secret shifts by exactly +7 and the public key silently becomes Y·g⁷ — the forged-but-accepted ALARM state.
 6. **Rotate the committee** — redistribute 3-of-5 into 4-of-7: a quorum of three old custodians deal their *shares* (never the secret) into fresh degree-3 polynomials; the new seven verify each D₀ against the old public commitments and combine with public Lagrange weights. The audit reconstructs the same secret from four new shares and, separately, from three retained shares of one old epoch. The public key stays the same. Retiring the old committee requires secure erasure.
+7. **[Challenge](https://systemslibrarian.github.io/crypto-lab-reshare-circle/#challenge)** — write a Python program that predicts which committees lose their secret to the attacker of Exhibit 3, then let the lab run them.
 
 ## When to Use It
 
@@ -43,6 +44,29 @@ The primitives are real and **consumed from sibling labs, not reimplemented**:
 **[systemslibrarian.github.io/crypto-lab-reshare-circle](https://systemslibrarian.github.io/crypto-lab-reshare-circle/)**
 
 Advance epochs and watch the compare table; run the mobile adversary both ways; mix epochs in the break-it grid; make a dealer cheat and watch the commitment check catch it; rotate the committee to 4-of-7.
+
+## Challenge: The Patient Attacker
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-reshare-circle/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| six committees, each with its threshold, the epochs after which it reshared, and the shares that an attacker copied | a list of six answers: `True` if the attacker can reconstruct the secret of that committee, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then deals real shares over the 2,048-bit group, runs every epoch, and lets the attacker of Exhibit 3 interpolate and check the result against the public key. The commitment checks of Exhibits 1 and 5 are left out here, because they are slow and do not change which shares fit together.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | Copies fit together when no resharing lies between them. The secret is lost when such a group has enough different custodians. |
+| The starter, which answers `False` for everything | none | In every game at least two secrets are lost. |
+| A program that ignores the resharing | none | In every game a resharing saved at least one committee. |
+| The best guess without the facts | 1 in 50 | The answers are drawn first, and the 50 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result assumes that the custodians really delete their old shares.
+
+The rules of the game are in `src/challenge/patient-attacker.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `reshare-circle-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, so it works with a 256-bit prime and not with the 2,048-bit group. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -66,16 +90,23 @@ git clone https://github.com/systemslibrarian/crypto-lab-reshare-circle.git
 cd crypto-lab-reshare-circle
 npm install
 npm run dev        # dev server
-npm test           # 49 unit tests incl. KATs (Vitest)
+npm test           # the Python kit's tests, then 60 unit tests incl. KATs (Vitest)
 npm run build      # typecheck + production build
 npm run test:a11y  # browser behavior + axe-core WCAG 2.1 A/AA gate (Playwright)
 ```
 
 ## Build & Verify
 
-- **49 unit tests, all passing** (`npm test`): `src/reuse/reuse.test.ts` (11) pins the consumed modules with KATs — Shamir vectors from shamir-gate's own suite, RFC 3526 group-14 vectors (2048-bit safe prime, Fermat checks, subgroup order) from vss-gate's — and `src/reshare/reshare.test.ts` (38) covers every-subset round-trips, refresh invariants, exact wire shapes and threshold degree, zero-update rejection, the valid single-share collision case, a fully hand-computed reshare KAT over GF(1019), exact cheat consequences (+c and Y·g^c), fail-closed malformed/duplicate/non-canonical inputs, membership change, and the mobile adversary in every honesty-critical regime.
+- **60 unit tests, all passing** (`npm test`): 11 for the Challenge, and 49 for the exhibits: `src/reuse/reuse.test.ts` (11) pins the consumed modules with KATs — Shamir vectors from shamir-gate's own suite, RFC 3526 group-14 vectors (2048-bit safe prime, Fermat checks, subgroup order) from vss-gate's — and `src/reshare/reshare.test.ts` (38) covers every-subset round-trips, refresh invariants, exact wire shapes and threshold degree, zero-update rejection, the valid single-share collision case, a fully hand-computed reshare KAT over GF(1019), exact cheat consequences (+c and Y·g^c), fail-closed malformed/duplicate/non-canonical inputs, membership change, and the mobile adversary in every honesty-critical regime.
 - **Workflow policy has 7 executable controls** (`npm run test:workflow-controls`): repository code gets read-only permissions, publishing authority stays in no-checkout jobs, pull requests retain no Pages bundle, Node 22/24/26 all run unit/build controls, browser tests gate publishing and dependency merges, main deploys cannot be cancelled midway, and only gated patch/minor Dependabot updates can auto-merge.
 - **Browser behavior and accessibility are gated in CI**: `npm run test:a11y` scans the production build with axe-core (WCAG 2.1 A/AA) after driving every exhibit, and the GitHub Pages deploy is blocked on failure.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Performance
 
